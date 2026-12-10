@@ -1,3 +1,14 @@
+<?php
+session_start();
+
+$pdo = new PDO(
+    "mysql:host=localhost;dbname=borang_permohonan;charset=utf8mb4",
+    "root",
+    ""
+);
+
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+?>
 
 <!DOCTYPE html>
 <html lang="ms">
