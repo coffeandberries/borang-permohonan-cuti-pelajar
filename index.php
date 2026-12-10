@@ -27,9 +27,70 @@ $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     <div class="container mt-4">
 
-        <h2 class="text-center">
-            BORANG PERMOHONAN CUTI PELAJAR
-        </h2>
+        
+<h2 class="text-center mb-4">
+    BORANG PERMOHONAN CUTI PELAJAR
+</h2>
+
+<form action="proses.php" method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Nama Penuh</label>
+        <input type="text" name="nama" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Nombor Pendaftaran Pelajar</label>
+        <input type="text" name="no_pendaftaran" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Nombor Kad Pengenalan</label>
+        <input type="text" name="ic" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Kelas</label>
+        <input type="text" name="kelas" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Alamat E-mel</label>
+        <input type="email" name="email" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Jenis Cuti</label>
+        <select name="jenis_cuti" class="form-select">
+            <option value="">Pilih Jenis Cuti</option>
+            <option>Cuti Sakit</option>
+            <option>Cuti Kecemasan</option>
+            <option>Cuti Urusan Keluarga</option>
+            <option>Cuti Peribadi</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tarikh Mula Cuti</label>
+        <input type="date" name="tarikh_mula" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tarikh Akhir Cuti</label>
+        <input type="date" name="tarikh_akhir" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Sebab Permohonan Cuti</label>
+        <textarea name="sebab" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Submit
+    </button>
+
+</form>
+
 
     </div>
 
