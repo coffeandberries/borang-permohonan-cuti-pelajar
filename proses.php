@@ -2,71 +2,94 @@
 <?php
 session_start();
 
+$pdo = new PDO(
+    "mysql:host=localhost;dbname=borang_permohonan;charset=utf8mb4",
+    "root",
+    ""
+);
+
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+$fields = [
+    'nama',
+    'no_pendaftaran',
+    'ic',
+    'kelas',
+    'email',
+    'jenis_cuti',
+    'tarikh_mula',
+    'tarikh_akhir',
+    'sebab'
+];
+
+$data = [];
+
+foreach ($fields as $field) {
+    $data[$field] = trim($_POST[$field] ?? '');
+}
+
 $errors = [];
 
-$nama = trim($_POST['nama'] ?? '');
-$no_pendaftaran = trim($_POST['no_pendaftaran'] ?? '');
-$ic = trim($_POST['ic'] ?? '');
-$kelas = trim($_POST['kelas'] ?? '');
-$email = trim($_POST['email'] ?? '');
-$jenis_cuti = trim($_POST['jenis_cuti'] ?? '');
-$tarikh_mula = trim($_POST['tarikh_mula'] ?? '');
-$tarikh_akhir = trim($_POST['tarikh_akhir'] ?? '');
-$sebab = trim($_POST['sebab'] ?? '');
-
-if ($nama == '') {
+if ($data['nama'] == '') {
     $errors['nama'] = 'Sila isi nama penuh.';
 }
 
-if ($no_pendaftaran == '') {
+if ($data['no_pendaftaran'] == '') {
     $errors['no_pendaftaran'] = 'Sila isi nombor pendaftaran pelajar.';
 }
 
-if ($ic == '') {
+if ($data['ic'] == '') {
     $errors['ic'] = 'Sila isi nombor kad pengenalan.';
 }
 
-if ($kelas == '') {
+if ($data['kelas'] == '') {
     $errors['kelas'] = 'Sila isi kelas.';
 }
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
     $errors['email'] = 'Sila masukkan alamat e-mel yang sah.';
 }
 
-if ($jenis_cuti == '') {
+if ($data['jenis_cuti'] == '') {
     $errors['jenis_cuti'] = 'Sila pilih jenis cuti.';
 }
 
-if ($tarikh_mula == '') {
+if ($data['tarikh_mula'] == '') {
     $errors['tarikh_mula'] = 'Sila pilih tarikh mula cuti.';
 }
 
-if ($tarikh_akhir == '') {
+if ($data['tarikh_akhir'] == '') {
     $errors['tarikh_akhir'] = 'Sila pilih tarikh akhir cuti.';
 }
 
-if ($sebab == '') {
+if ($data['sebab'] == '') {
     $errors['sebab'] = 'Sila nyatakan sebab permohonan cuti.';
 }
 
 if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
+    $_SESSION['old'] = $data;
+
     header('Location: index.php');
     exit;
 }
 
-$_SESSION['permohonan'] = [
-    'nama' => $nama,
-    'no_pendaftaran' => $no_pendaftaran,
-    'ic' => $ic,
-    'kelas' => $kelas,
-    'email' => $email,
-    'jenis_cuti' => $jenis_cuti,
-    'tarikh_mula' => $tarikh_mula,
-    'tarikh_akhir' => $tarikh_akhir,
-    'sebab' => $sebab
-];
+// Store data in Session
+$_SESSION['permohonan'] = $data;
+
+// Store data in Cookies
+setcookie('permohonan', json_encode($data), time() + 86400, '/');
+
+// Store data in MySQL
+$sql = "INSERT INTO permohonan
+        (nama, no_pendaftaran, ic, kelas, email, jenis_cuti,
+         tarikh_mula, tarikh_akhir, sebab)
+        VALUES
+        (:nama, :no_pendaftaran, :ic, :kelas, :email, :jenis_cuti,
+         :tarikh_mula, :tarikh_akhir, :sebab)";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($data);
 
 header('Location: index.php?source=session');
 exit;
