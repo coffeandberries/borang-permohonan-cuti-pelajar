@@ -38,42 +38,54 @@
     <form action="proses.php" method="POST">
 
         <div class="mb-3">
-            <label class="form-label">Nama Penuh</label>
+            <label class="form-label">
+    Nama Penuh <span class="text-danger">*</span>
+</label>
             <input type="text" name="nama" class="form-control"
                    value="<?= old('nama', $data) ?>">
             <div class="text-danger"><?= htmlspecialchars($errors['nama'] ?? '') ?></div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Nombor Pendaftaran Pelajar</label>
+            <label class="form-label">
+    Nama Penuh <span class="text-danger">*</span>
+</label>
             <input type="text" name="no_pendaftaran" class="form-control"
                    value="<?= old('no_pendaftaran', $data) ?>">
             <div class="text-danger"><?= htmlspecialchars($errors['no_pendaftaran'] ?? '') ?></div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Nombor Kad Pengenalan</label>
+            <label class="form-label">
+    Nama Penuh <span class="text-danger">*</span>
+</label>
             <input type="text" name="ic" class="form-control"
                    value="<?= old('ic', $data) ?>">
             <div class="text-danger"><?= htmlspecialchars($errors['ic'] ?? '') ?></div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Kelas</label>
+            <label class="form-label">
+    Nama Penuh <span class="text-danger">*</span>
+</label>
             <input type="text" name="kelas" class="form-control"
                    value="<?= old('kelas', $data) ?>">
             <div class="text-danger"><?= htmlspecialchars($errors['kelas'] ?? '') ?></div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Alamat E-mel</label>
+            <label class="form-label">
+    Nama Penuh <span class="text-danger">*</span>
+</label>
             <input type="email" name="email" class="form-control"
                    value="<?= old('email', $data) ?>">
             <div class="text-danger"><?= htmlspecialchars($errors['email'] ?? '') ?></div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Jenis Cuti</label>
+            <label class="form-label">
+    Nama Penuh <span class="text-danger">*</span>
+</label>
             <select name="jenis_cuti" class="form-select">
 
                 <option value="">Pilih Jenis Cuti</option>
@@ -101,21 +113,27 @@
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Tarikh Mula Cuti</label>
+            <label class="form-label">
+    Tarikh Mula Cuti <span class="text-danger">*</span>
+</label>
             <input type="date" name="tarikh_mula" class="form-control"
                    value="<?= old('tarikh_mula', $data) ?>">
             <div class="text-danger"><?= htmlspecialchars($errors['tarikh_mula'] ?? '') ?></div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Tarikh Akhir Cuti</label>
+            <label class="form-label">
+    Tarikh Akhir Cuti <span class="text-danger">*</span>
+</label>
             <input type="date" name="tarikh_akhir" class="form-control"
                    value="<?= old('tarikh_akhir', $data) ?>">
             <div class="text-danger"><?= htmlspecialchars($errors['tarikh_akhir'] ?? '') ?></div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Sebab Permohonan Cuti</label>
+            <label class="form-label">
+    Sebab Permohonan Cuti <span class="text-danger">*</span>
+</label>
             <textarea name="sebab" class="form-control" rows="3"><?= old('sebab', $data) ?></textarea>
             <div class="text-danger"><?= htmlspecialchars($errors['sebab'] ?? '') ?></div>
         </div>
