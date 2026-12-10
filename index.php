@@ -1,5 +1,7 @@
 
 <?php
+// Siap FASA 1
+
 session_start();
 
 $pdo = new PDO(
